@@ -109,9 +109,9 @@ Comunicação entre serviços:
 ## 📂 Estrutura do Repositório
 
 ```
-/CashFlow.Transactions.Api
+/CashFlow
   ├── CashFlow.Transactions.Api
-  ├── CashFlow.sln   <-- SOLUTION AQUI
+      ├── CashFlow.sln   <-- SOLUTION AQUI
   ├── CashFlow.Transactions.Application
   ├── CashFlow.Transactions.Domain
   ├── CashFlow.Transactions.Infrastructure
