@@ -1,0 +1,6 @@
+@CashFlow.DailySummary.Api_HostAddress = http://localhost:5192
+
+GET {{CashFlow.DailySummary.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

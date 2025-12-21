@@ -1,0 +1,53 @@
+services:
+  transactions-api:
+    build:
+      context: .
+      dockerfile: src/Transactions/CashFlow.Transactions.Api/Dockerfile
+    container_name: cashflow-transactions-api
+    ports:
+      - "8081:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Docker"
+      Database__Provider: "sqlite"
+      ConnectionStrings__TransactionsDb: "Data Source=/var/data/cashflow.db"
+    volumes:
+      - cashflow-data:/var/data
+    restart: unless-stopped
+
+  daily-summary-worker:
+    build:
+      context: .
+      dockerfile: src/DailySummary/CashFlow.DailySummary.Worker/Dockerfile
+    container_name: cashflow-daily-summary-worker
+    depends_on:
+      - transactions-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Docker"
+      Database__Provider: "sqlite"
+      ConnectionStrings__TransactionsDb: "Data Source=/var/data/cashflow.db"
+      Worker__PollIntervalSeconds: "2"
+      Worker__BatchSize: "100"
+    volumes:
+      - cashflow-data:/var/data
+    restart: unless-stopped
+
+  # Se você tiver o DailySummary API criado
+  daily-summary-api:
+    build:
+      context: .
+      dockerfile: src/DailySummary/CashFlow.DailySummary.Api/Dockerfile
+    container_name: cashflow-daily-summary-api
+    ports:
+      - "8082:8080"
+    depends_on:
+      - daily-summary-worker
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Docker"
+      Database__Provider: "sqlite"
+      ConnectionStrings__TransactionsDb: "Data Source=/var/data/cashflow.db"
+    volumes:
+      - cashflow-data:/var/data
+    restart: unless-stopped
+
+volumes:
+  cashflow-data:
